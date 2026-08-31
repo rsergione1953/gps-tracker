@@ -48,15 +48,19 @@
         </div>
 
         <!-- Griglia Bottoni Principali 3D -->
+        <!-- Griglia Bottoni Principali 3D con comandi 123456 -->
         <div class="grid-buttons">
-            <button class="btn btn-localizza" onclick="inviaSMS('WHERE#', 'Localizza')">Localizza</button>
-            <button class="btn btn-check" onclick="inviaSMS('CHECK#', 'Check')">Check</button>
+            <button class="btn btn-localizza" onclick="inviaSMS('begin123456', 'Inizializza')">Begin</button>
+            <button class="btn btn-check" onclick="inviaSMS('check123456', 'Check')">Check</button>
 
-            <button class="btn btn-attiva" onclick="inviaSMS('ARM#', 'Attiva')">Attiva</button>
-            <button class="btn btn-disattiva" onclick="inviaSMS('DISARM#', 'Disattiva')">Disattiva</button>
+            <button class="btn btn-attiva" onclick="inviaSMS('arm123456', 'Attiva Allarme')">Arm</button>
+            <button class="btn btn-disattiva" onclick="inviaSMS('disarm123456', 'Disattiva Allarme')">Disarm</button>
 
-            <button class="btn btn-ascolto" onclick="inviaSMS('MONITOR#', 'Ascolto')">Ascolto</button>
-            <button class="btn btn-chiudi" onclick="inviaSMS('TRACKER#', 'Chiudi ascolto')">Chiudi ascolto</button>
+            <button class="btn btn-attiva" onclick="inviaSMS('move123456', 'Allarme Movimento')">Move</button>
+            <button class="btn btn-disattiva" onclick="inviaSMS('nomove123456', 'Stop Movimento')">No Move</button>
+
+            <button class="btn btn-ascolto" onclick="inviaSMS('monitor123456', 'Modalità Ascolto')">Monitor</button>
+            <button class="btn btn-chiudi" onclick="inviaSMS('tracker123456', 'Modalità Tracker')">Tracker</button>
         </div>
 
         <!-- Area Messaggi SMS -->
@@ -89,17 +93,19 @@
     <div id="modalManualeOverlay" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-header">
-                <h4>Manuale Traker (Comandi SMS)</h4>
+                <h4>Manuale Tracker (Comandi SMS)</h4>
                 <button class="btn-close" onclick="chiudiModalManuale()">✕</button>
             </div>
             <div class="manuale-content">
                 <ul>
-                    <li><b>Localizza (WHERE#):</b> Richiede la posizione GPS attuale.</li>
-                    <li><b>Check (CHECK#):</b> Stato batteria, segnale GSM e rete.</li>
-                    <li><b>Attiva (ARM#):</b> Attiva la modalità antifurto/movimento.</li>
-                    <li><b>Disattiva (DISARM#):</b> Disattiva i sensori di allarme.</li>
-                    <li><b>Ascolto (MONITOR#):</b> Avvia la modalità microspia audio.</li>
-                    <li><b>Chiudi ascolto (TRACKER#):</b> Torna alla modalità GPS standard.</li>
+                    <li><b>begin123456:</b> Inizializza il dispositivo.</li>
+                    <li><b>check123456:</b> Verifica stato, batteria e segnale GSM.</li>
+                    <li><b>arm123456:</b> Attiva tutti gli allarmi.</li>
+                    <li><b>disarm123456:</b> Disattiva tutti gli allarmi.</li>
+                    <li><b>move123456:</b> Avvisa se il veicolo si sposta.</li>
+                    <li><b>nomove123456:</b> Annulla l'allarme movimento.</li>
+                    <li><b>monitor123456:</b> Passa alla modalità ascolto ambientale.</li>
+                    <li><b>tracker123456:</b> Ripristina la modalità localizzazione GPS.</li>
                 </ul>
             </div>
         </div>
