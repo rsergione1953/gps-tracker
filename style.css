@@ -1,30 +1,31 @@
-<<<<<<< HEAD
 /* =========================================================
-   GPS TRACKER - STYLE PERGAMENA & PULSANTI 3D V2.0
+   GPS TRACKER - STYLE PERGAMENA & PULSANTI 3D V2.0 (MOBILE READY)
    ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
 
 body {
     background-color: #f4e8c1;
     background-image: radial-gradient(#f7eed0, #e2cf9e);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
-    padding: 0;
+    padding: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    box-sizing: border-box;
     overflow-x: hidden;
-    /* Previene lo scorrimento orizzontale */
 }
 
 .container {
     width: 100%;
-    max-width: 420px;
+    max-width: 400px;
     background: #eedfa9;
     border: 3px solid #b89b72;
     border-radius: 20px;
-    padding: 20px;
+    padding: 15px;
     box-shadow: 0 10px 25px rgba(60, 40, 15, 0.25), inset 0 0 15px rgba(255, 255, 255, 0.4);
     position: relative;
 }
@@ -34,7 +35,7 @@ h2 {
     color: #4a3b32;
     margin-top: 0;
     margin-bottom: 15px;
-    font-size: 24px;
+    font-size: 22px;
     text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
 }
 
@@ -42,8 +43,8 @@ h2 {
 .row-top-actions {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 15px;
 }
 
 .btn-sm {
@@ -52,11 +53,12 @@ h2 {
     font-weight: bold;
     color: #ffffff;
     border: none;
-    border-radius: 16px;
+    border-radius: 14px;
     cursor: pointer;
     transition: all 0.1s ease;
     outline: none;
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);
+    width: 100%;
 }
 
 .btn-sm:active {
@@ -94,17 +96,17 @@ h2 {
 .grid-buttons {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 15px;
 }
 
 .btn {
-    padding: 14px 10px;
-    font-size: 15px;
+    padding: 12px 6px;
+    font-size: 14px;
     font-weight: bold;
     color: #ffffff;
     border: none;
-    border-radius: 25px;
+    border-radius: 20px;
     cursor: pointer;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
     transition: all 0.1s ease;
@@ -175,26 +177,25 @@ h2 {
     background-color: #dfd0b5;
     border: 2px solid #a89270;
     border-radius: 12px;
-    padding: 12px;
+    padding: 10px;
     box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .sms-title {
-    margin: 0 0 8px 0;
-    font-size: 14px;
+    margin: 0 0 6px 0;
+    font-size: 13px;
     color: #5c4738;
 }
 
 .sms-box {
     width: 100%;
-    height: 110px;
+    height: 100px;
     background-color: #f7edd0;
     border: 1px dashed #8c765c;
     border-radius: 6px;
-    box-sizing: border-box;
     padding: 8px;
     font-family: 'Courier New', Courier, monospace;
-    font-size: 12px;
+    font-size: 11px;
     color: #3b2a1a;
     resize: none;
     outline: none;
@@ -202,9 +203,9 @@ h2 {
 
 .footer {
     text-align: center;
-    font-size: 12px;
+    font-size: 11px;
     color: #7a6552;
-    margin-top: 15px;
+    margin-top: 12px;
     font-weight: bold;
 }
 
@@ -226,8 +227,8 @@ h2 {
     background: #eedfa9;
     border: 3px solid #b89b72;
     border-radius: 16px;
-    width: 85%;
-    max-width: 340px;
+    width: 90%;
+    max-width: 320px;
     padding: 15px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
@@ -269,7 +270,6 @@ h2 {
     padding: 8px;
     border: 1px solid #b89b72;
     border-radius: 8px;
-    box-sizing: border-box;
     font-size: 14px;
     text-align: center;
     margin-bottom: 12px;
@@ -308,313 +308,4 @@ h2 {
 
 .manuale-content li {
     margin-bottom: 6px;
-    =======
-    /* =========================================================
-   GPS TRACKER - STYLE PERGAMENA & PULSANTI 3D V2.0
-   ========================================================= */
-
-    body {
-        background-color: #f4e8c1;
-        background-image: radial-gradient(#f7eed0, #e2cf9e);
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        margin: 0;
-        padding: 20px 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        box-sizing: border-box;
-    }
-
-    .container {
-        width: 100%;
-        max-width: 420px;
-        background: #eedfa9;
-        border: 3px solid #b89b72;
-        border-radius: 20px;
-        padding: 20px;
-        box-shadow: 0 10px 25px rgba(60, 40, 15, 0.25), inset 0 0 15px rgba(255, 255, 255, 0.4);
-        position: relative;
-    }
-
-    h2 {
-        text-align: center;
-        color: #4a3b32;
-        margin-top: 0;
-        margin-bottom: 15px;
-        font-size: 24px;
-        text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
-    }
-
-    /* Riga Superiore 3 Bottoni 3D Piccoli */
-    .row-top-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 10px;
-        margin-bottom: 20px;
-    }
-
-    .btn-sm {
-        padding: 10px 2px;
-        font-size: 11px;
-        font-weight: bold;
-        color: #ffffff;
-        border: none;
-        border-radius: 16px;
-        cursor: pointer;
-        transition: all 0.1s ease;
-        outline: none;
-        text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);
-    }
-
-    .btn-sm:active {
-        transform: translateY(3px);
-    }
-
-    .btn-sm-config {
-        background: linear-gradient(to bottom, #8e44ad, #732d91);
-        box-shadow: 0 4px 0 #4a1c5d, 0 4px 5px rgba(0, 0, 0, 0.25);
-    }
-
-    .btn-sm-config:active {
-        box-shadow: 0 1px 0 #4a1c5d, 0 2px 3px rgba(0, 0, 0, 0.2);
-    }
-
-    .btn-sm-empty {
-        background: linear-gradient(to bottom, #7f8c8d, #626567);
-        box-shadow: 0 4px 0 #34495e, 0 4px 5px rgba(0, 0, 0, 0.25);
-    }
-
-    .btn-sm-empty:active {
-        box-shadow: 0 1px 0 #34495e, 0 2px 3px rgba(0, 0, 0, 0.2);
-    }
-
-    .btn-sm-manuale {
-        background: linear-gradient(to bottom, #d35400, #a04000);
-        box-shadow: 0 4px 0 #6e2c00, 0 4px 5px rgba(0, 0, 0, 0.25);
-    }
-
-    .btn-sm-manuale:active {
-        box-shadow: 0 1px 0 #6e2c00, 0 2px 3px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Griglia Bottoni Principali 3D */
-    .grid-buttons {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-        margin-bottom: 20px;
-    }
-
-    .btn {
-        padding: 14px 10px;
-        font-size: 15px;
-        font-weight: bold;
-        color: #ffffff;
-        border: none;
-        border-radius: 25px;
-        cursor: pointer;
-        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
-        transition: all 0.1s ease;
-        outline: none;
-        width: 100%;
-    }
-
-    .btn:active {
-        transform: translateY(4px);
-    }
-
-    .btn-localizza {
-        background: linear-gradient(to bottom, #2ecc71, #27ae60);
-        box-shadow: 0 5px 0 #1e8449, 0 6px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .btn-localizza:active {
-        box-shadow: 0 1px 0 #1e8449, 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    .btn-check {
-        background: linear-gradient(to bottom, #3498db, #2980b9);
-        box-shadow: 0 5px 0 #1b4f72, 0 6px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .btn-check:active {
-        box-shadow: 0 1px 0 #1b4f72, 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    .btn-attiva {
-        background: linear-gradient(to bottom, #e67e22, #d35400);
-        box-shadow: 0 5px 0 #935116, 0 6px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .btn-attiva:active {
-        box-shadow: 0 1px 0 #935116, 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    .btn-disattiva {
-        background: linear-gradient(to bottom, #e74c3c, #c0392b);
-        box-shadow: 0 5px 0 #7b241c, 0 6px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .btn-disattiva:active {
-        box-shadow: 0 1px 0 #7b241c, 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    .btn-ascolto {
-        background: linear-gradient(to bottom, #9b59b6, #8e44ad);
-        box-shadow: 0 5px 0 #512e5f, 0 6px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .btn-ascolto:active {
-        box-shadow: 0 1px 0 #512e5f, 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    .btn-chiudi {
-        background: linear-gradient(to bottom, #95a5a6, #7f8c8d);
-        box-shadow: 0 5px 0 #424949, 0 6px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .btn-chiudi:active {
-        box-shadow: 0 1px 0 #424949, 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Area Messaggi SMS */
-    .sms-section {
-        background-color: #dfd0b5;
-        border: 2px solid #a89270;
-        border-radius: 12px;
-        padding: 12px;
-        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
-    }
-
-    .sms-title {
-        margin: 0 0 8px 0;
-        font-size: 14px;
-        color: #5c4738;
-    }
-
-    .sms-box {
-        width: 100%;
-        height: 110px;
-        background-color: #f7edd0;
-        border: 1px dashed #8c765c;
-        border-radius: 6px;
-        box-sizing: border-box;
-        padding: 8px;
-        font-family: 'Courier New', Courier, monospace;
-        font-size: 12px;
-        color: #3b2a1a;
-        resize: none;
-        outline: none;
-    }
-
-    .footer {
-        text-align: center;
-        font-size: 12px;
-        color: #7a6552;
-        margin-top: 15px;
-        font-weight: bold;
-    }
-
-    /* MODALI SEPARATE (Popup Overlay) */
-    .modal-overlay {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: rgba(0, 0, 0, 0.5);
-        justify-content: center;
-        align-items: center;
-        z-index: 999;
-    }
-
-    .modal-card {
-        background: #eedfa9;
-        border: 3px solid #b89b72;
-        border-radius: 16px;
-        width: 85%;
-        max-width: 340px;
-        padding: 15px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    }
-
-    .modal-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid #c9b48c;
-        padding-bottom: 6px;
-        margin-bottom: 10px;
-    }
-
-    .modal-header h4 {
-        margin: 0;
-        color: #4a3b32;
-    }
-
-    .btn-close {
-        background: #c0392b;
-        color: white;
-        border: none;
-        border-radius: 50%;
-        width: 22px;
-        height: 22px;
-        cursor: pointer;
-        font-size: 11px;
-        font-weight: bold;
-    }
-
-    .modal-card p {
-        font-size: 13px;
-        color: #4a3b32;
-        margin-bottom: 10px;
-    }
-
-    .modal-card input {
-        width: 100%;
-        padding: 8px;
-        border: 1px solid #b89b72;
-        border-radius: 8px;
-        box-sizing: border-box;
-        font-size: 14px;
-        text-align: center;
-        margin-bottom: 12px;
-    }
-
-    .modal-actions {
-        text-align: right;
-    }
-
-    .btn-modal-save {
-        background: linear-gradient(to bottom, #2ecc71, #27ae60);
-        box-shadow: 0 3px 0 #1e8449;
-        color: white;
-        border: none;
-        padding: 8px 14px;
-        border-radius: 12px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .btn-modal-save:active {
-        transform: translateY(2px);
-        box-shadow: 0 1px 0 #1e8449;
-    }
-
-    .manuale-content {
-        font-size: 12px;
-        color: #3b2a1a;
-        line-height: 1.5;
-    }
-
-    .manuale-content ul {
-        margin: 0;
-        padding-left: 18px;
-    }
-
-    .manuale-content li {
-        margin-bottom: 6px;
-        >>>>>>>582a257f52cdf6062792308bdb103d97133f4fbd
-    }
+}
