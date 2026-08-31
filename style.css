@@ -6,6 +6,21 @@
     box-sizing: border-box;
 }
 
+/* Intestazione con Logo */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.app-logo {
+    width: 42px;
+    height: 42px;
+    filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.2));
+}
+
 body {
     background-color: #f4e8c1;
     background-image: radial-gradient(#f7eed0, #e2cf9e);
