@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPS Tracker - Spsoft Versione 2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>GPS Traker</h2>
+
+        <!-- Riga 1: 3 Bottoni Piccoli 3D -->
+        <div class="row-top-actions">
+            <button class="btn-sm btn-sm-config" onclick="apriModalPhone()">Numero Tel.</button>
+            <button class="btn-sm btn-sm-empty" onclick="azioneVuota('Vuoto')">Vuoto</button>
+            <button class="btn-sm btn-sm-manuale" onclick="apriModalManuale()">Manuale Traker</button>
+        </div>
+
+        <!-- Griglia Bottoni Principali 3D -->
+        <div class="grid-buttons">
+            <button class="btn btn-localizza" onclick="inviaSMS('WHERE#', 'Localizza')">Localizza</button>
+            <button class="btn btn-check" onclick="inviaSMS('CHECK#', 'Check')">Check</button>
+
+            <button class="btn btn-attiva" onclick="inviaSMS('ARM#', 'Attiva')">Attiva</button>
+            <button class="btn btn-disattiva" onclick="inviaSMS('DISARM#', 'Disattiva')">Disattiva</button>
+
+            <button class="btn btn-ascolto" onclick="inviaSMS('MONITOR#', 'Ascolto')">Ascolto</button>
+            <button class="btn btn-chiudi" onclick="inviaSMS('TRACKER#', 'Chiudi ascolto')">Chiudi ascolto</button>
+        </div>
+
+        <!-- Area Messaggi SMS -->
+        <div class="sms-section">
+            <h3 class="sms-title">Messaggi SMS</h3>
+            <textarea id="logSms" class="sms-box" readonly placeholder="In attesa di comandi o risposte..."></textarea>
+        </div>
+
+        <div class="footer">
+            Spsoft Versione 2.0
+        </div>
+    </div>
+
+    <!-- MODULO SEPARATO: Popup Numero di Telefono -->
+    <div id="modalPhoneOverlay" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h4>Imposta Numero Tracker</h4>
+                <button class="btn-close" onclick="chiudiModalPhone()">✕</button>
+            </div>
+            <p>Inserisci il numero della SIM del Tracker:</p>
+            <input type="tel" id="phoneNumInput" placeholder="+39 333 1234567" autocomplete="tel">
+            <div class="modal-actions">
+                <button class="btn-modal-save" onclick="salvaNumero()">Salva Numero</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULO SEPARATO: Manuale Tracker -->
+    <div id="modalManualeOverlay" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h4>Manuale Traker (Comandi SMS)</h4>
+                <button class="btn-close" onclick="chiudiModalManuale()">✕</button>
+            </div>
+            <div class="manuale-content">
+                <ul>
+                    <li><b>Localizza (WHERE#):</b> Richiede la posizione GPS attuale.</li>
+                    <li><b>Check (CHECK#):</b> Stato batteria, segnale GSM e rete.</li>
+                    <li><b>Attiva (ARM#):</b> Attiva la modalità antifurto/movimento.</li>
+                    <li><b>Disattiva (DISARM#):</b> Disattiva i sensori di allarme.</li>
+                    <li><b>Ascolto (MONITOR#):</b> Avvia la modalità microspia audio.</li>
+                    <li><b>Chiudi ascolto (TRACKER#):</b> Torna alla modalità GPS standard.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const numeroSalvato = localStorage.getItem("gps_tracker_phone");
+            if (numeroSalvato) {
+                document.getElementById("phoneNumInput").value = numeroSalvato;
+                logMessaggio("Numero caricato: " + numeroSalvato);
+            }
+        });
+
+        // Gestione Modulo Telefono
+        function apriModalPhone() {
+            document.getElementById("modalPhoneOverlay").style.display = "flex";
+        }
+        function chiudiModalPhone() {
+            document.getElementById("modalPhoneOverlay").style.display = "none";
+        }
+        function salvaNumero() {
+            const numero = document.getElementById("phoneNumInput").value.trim();
+            if (numero) {
+                localStorage.setItem("gps_tracker_phone", numero);
+                logMessaggio("Nuovo numero salvato: " + numero);
+                chiudiModalPhone();
+            } else {
+                alert("Inserisci un numero valido!");
+            }
+        }
+
+        // Gestione Modulo Manuale Separato
+        function apriModalManuale() {
+            document.getElementById("modalManualeOverlay").style.display = "flex";
+        }
+        function chiudiModalManuale() {
+            document.getElementById("modalManualeOverlay").style.display = "none";
+        }
+
+        function azioneVuota(nomeTasto) {
+            logMessaggio(nomeTasto + ": Nessun comando associato.");
+        }
+
+        // Invio comandi SMS
+        function inviaSMS(comando, nomeAzione) {
+            const numero = localStorage.getItem("gps_tracker_phone") || document.getElementById("phoneNumInput").value.trim();
+
+            if (!numero) {
+                alert("Attenzione: imposta prima il numero del Tracker!");
+                apriModalPhone();
+                return;
+            }
+
+            logMessaggio("Invio (" + nomeAzione + "): " + comando + " -> N: " + numero);
+
+            const isMobile = /Android|iPhone/i.test(navigator.userAgent);
+            if (isMobile) {
+                window.location.href = "sms:" + numero + "?body=" + encodeURIComponent(comando);
+            }
+        }
+
+        function logMessaggio(msg) {
+            const log = document.getElementById('logSms');
+            const ora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            log.value += "[" + ora + "] " + msg + "\n";
+            log.scrollTop = log.scrollHeight;
+        }
+    </script>
+
+</body>
+
+</html>
