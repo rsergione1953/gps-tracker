@@ -48,8 +48,8 @@ h2 {
 .row-top-actions {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 5px;
+    gap: 12px;
+    margin-bottom: 8px;
     /* Spaziatura aumentata */
 }
 
