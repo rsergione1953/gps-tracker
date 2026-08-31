@@ -49,7 +49,7 @@ h2 {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     /* Spaziatura aumentata */
 }
 
